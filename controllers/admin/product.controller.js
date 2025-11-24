@@ -32,6 +32,15 @@ module.exports.index = async (req, res) => {
     )
     //End Pagination
 
+    //sort
+    let sort = {}
+    if(req.query.sortKey && req.query.sortValue) {
+        sort[req.query.sortKey] = req.query.sortValue
+    } else {
+        sort.position = "desc";
+    }
+    //end sort
+
     //console.log(req.query.status)
     const status = req.query.status
     if(status) {
@@ -39,7 +48,7 @@ module.exports.index = async (req, res) => {
     }
 
     const products = await Product.find(find)
-    .sort({ position: "desc"})
+    .sort(sort)
     .limit(objectPagination.limitItem).skip(objectPagination.skip)
 
 
@@ -144,9 +153,9 @@ module.exports.createPost = async (req, res) => {
     } else {
         req.body.position = parseInt(req.body.position)
     }
-    if(req.file) {
-        req.body.thumbnail = `/uploads/${req.file.filename}`
-    }
+    // if(req.file) {
+    //     req.body.thumbnail = `/uploads/${req.file.filename}`
+    // }
     const product = new Product(req.body)
     await product.save()
     res.redirect(`${systemConfig.prefixAdmin}/products`)

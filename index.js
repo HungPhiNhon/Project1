@@ -1,4 +1,5 @@
 const express = require('express');
+const path = require('path');
 const methodOverride = require('method-override');
 const flash = require('express-flash');
 const cookieParser = require("cookie-parser")
@@ -34,6 +35,10 @@ app.use(cookieParser('keyboard cat'));
 app.use(session({ cookie: { maxAge: 60000 }}));
 app.use(flash());
 //end flash
+
+// tinymce
+app.use('/tinymce', express.static(path.join(__dirname, 'node_modules', 'tinymce')));
+// end tiny
 
 app.locals.prefixAdmin = systemConfig.prefixAdmin;
 

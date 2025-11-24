@@ -16,4 +16,10 @@ html
 
     script(src="https://cdn.jsdelivr.net/npm/jquery@3.5.1/dist/jquery.slim.min.js")
     script(src="https://cdn.jsdelivr.net/npm/bootstrap@4.6.2/dist/js/bootstrap.bundle.min.js")
-    script(src="/admin/js/script.js")
+    //- TinyMCE thường phải thêm api-key thì mới sử dụng được
+    script(src="https://cdn.tiny.cloud/1/4hdu1nvir2p2fca2ki5f292qc60t2my39lmpt6qlufomazlu/tinymce/6/tinymce.min.js")
+    script(src= "/admin/js/tinymce-config.js")
+
+    //- end TinyMCE
+    script(src="/admin/js/script.js" type="module")
+    
